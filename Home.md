@@ -19,4 +19,5 @@ flowchart LR
 | **Live Cutover & Deploy (`S12`)** | `Done` (`#3` Closed, `PR #4`) | Live at [`https://guild.coloradostartups.org`](https://guild.coloradostartups.org) (`D1` + `R2` bound, `/health` `200 OK`) |
 | **Upstream Bump (`3684ee3`)** | `Done` | Pinned `guildalf@3684ee356228c6c764ab57ccbf12bd5094e65187` (`7` annotated MCP tools, `L0-L5` tiers, `8` Trophies, Adventures) |
 | **Auth Mode** | `Read-Only Preview` | Public reads & `/mcp` live; sign-in activates once `GITHUB_CLIENT_ID` & secret are provisioned out-of-band |
-| **Board & Tracking** | [Board `#34`](https://github.com/orgs/Colorado-Startups/projects/34) | Issues `#2`, `#3` closed; secrets provisioned out-of-band |
+| **Open Issues** | [`#7`](https://github.com/Colorado-Startups/guild/issues/7) (`P0` OAuth + subdomain Email) · [`#8`](https://github.com/Colorado-Startups/guild/issues/8) (`P2` `product.lock` sync) |
+| **Board & Handoff** | [Board `#34`](https://github.com/orgs/Colorado-Startups/projects/34) · [Agent Handoff](Agent-Handoff) (`#2`, `#3` Done) |
