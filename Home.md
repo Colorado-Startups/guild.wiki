@@ -5,9 +5,9 @@ Public customer-style deployment of [`Colorado-Startups/guildalf`](https://githu
 ```mermaid
 flowchart LR
   LEG["community.coloradostartups.org"] -->|"301 / 308 (CWE-601 Guarded)"| CANON["guild.coloradostartups.org"]
-  UP["Colorado-Startups/guildalf@3684ee3"] -->|"product.lock + bump.yml"| CANON
+  UP["Colorado-Startups/guildalf@595e9eb"] -->|"product.lock + bump.yml"| CANON
   CANON --> D1["D1 guildalf-db (0001 to 0003 + FTS5)"]
-  CANON --> R2["R2 guildalf-media (Raster Media)"]
+  CANON --> OAUTH["GitHub OAuth (App 4106977) + Subdomain Email Routing"]
   CANON --> MCP["Streamable HTTP /mcp (7 Tools) + RFC 9728"]
 ```
 
@@ -17,7 +17,6 @@ flowchart LR
 | --- | --- | --- |
 | **Repo Bootstrap & PII Guard (`S11`)** | `Done` (`#2` Closed) | `product.lock`, `scripts/sync-upstream.mjs`, `tools/pii-guard.ts`, `.github/workflows/{ci,bump}.yml` |
 | **Live Cutover & Deploy (`S12`)** | `Done` (`#3` Closed, `PR #4`) | Live at [`https://guild.coloradostartups.org`](https://guild.coloradostartups.org) (`D1` + `R2` bound, `/health` `200 OK`) |
-| **Upstream Bump (`3684ee3`)** | `Done` | Pinned `guildalf@3684ee356228c6c764ab57ccbf12bd5094e65187` (`7` annotated MCP tools, `L0-L5` tiers, `8` Trophies, Adventures) |
-| **Auth Mode** | `Read-Only Preview` | Public reads & `/mcp` live; sign-in activates once `GITHUB_CLIENT_ID` & secret are provisioned out-of-band |
-| **Open Issues** | [`#7`](https://github.com/Colorado-Startups/guild/issues/7) (`P0` OAuth + subdomain Email) · [`#8`](https://github.com/Colorado-Startups/guild/issues/8) (`P2` `product.lock` sync) |
-| **Board & Handoff** | [Board `#34`](https://github.com/orgs/Colorado-Startups/projects/34) · [Agent Handoff](Agent-Handoff) (`#2`, `#3` Done) |
+| **Upstream Bump (`595e9eb`)** | `Done` (`#8` Closed, `PR #13`) | Pinned `guildalf@595e9eb` (`7` annotated MCP tools, `L0-L5` tiers, `8` Trophies, Adventures) |
+| **Auth Mode & Email Routing** | `Live OAuth + Email` (`#7` Closed) | GitHub OAuth App `4106977` (`Sign in with GitHub`, `/auth/github` `302`) + subdomain Email Routing (`reply@guild.coloradostartups.org` -> `guildalf`, `support_subaddress: true`, apex MX untouched) |
+| **Open Issues & Board** | `0` open issues | [Board `#34`](https://github.com/orgs/Colorado-Startups/projects/34) · [Agent Handoff](Agent-Handoff) (`#2`, `#3`, `#7`, `#8` Done) |

@@ -4,16 +4,15 @@ Visual pickup map for autonomous sessions maintaining the live Colorado Startups
 
 ```mermaid
 flowchart LR
-  NOW["Live: Read-Only Preview + /mcp (7 Tools) + 301 Redirect"] --> P0["P0 #7: Activate OAuth Secret & Subdomain Email"]
-  P0 --> P2["P2 #8: Sync product.lock via bump.yml"]
+  NOW["Live: GitHub OAuth (App 4106977) + Subdomain Email + /mcp + 301"] --> CLEAN["0 Open Issues (All S11-S12 + #7 + #8 Done)"]
 ```
 
-## Prioritized Queue ([Project Board `#34`](https://github.com/orgs/Colorado-Startups/projects/34) | [Issues](https://github.com/Colorado-Startups/guild/issues))
+## Status ([Project Board `#34`](https://github.com/orgs/Colorado-Startups/projects/34) | [Issues](https://github.com/Colorado-Startups/guild/issues))
 
 | Priority | Issue | Status | Scope |
 | --- | --- | --- | --- |
-| `P0` | [`#7`](https://github.com/Colorado-Startups/guild/issues/7) Activate GitHub OAuth sign-in (`App 4106977`) & subdomain Email Routing | `In Progress` | **Owner + Ops**: exits `Read-Only Preview` (never alter apex MX) |
-| `P2` | [`#8`](https://github.com/Colorado-Startups/guild/issues/8) Sync `product.lock` to latest `Colorado-Startups/guildalf` via `bump.yml` | `Todo` | **Agent Ready**: keep upstream Worker & packager pinned cleanly |
+| `P0` | [`#7`](https://github.com/Colorado-Startups/guild/issues/7) GitHub OAuth (`App 4106977`) & subdomain Email Routing | `Closed` (`Done`) | `/auth/github` `302`, `reply@guild.coloradostartups.org` -> `guildalf`, apex MX untouched |
+| `P2` | [`#8`](https://github.com/Colorado-Startups/guild/issues/8) Sync `product.lock` via `bump.yml` (`PR #13`) | `Closed` (`Done`) | Upstream `guildalf@595e9eb` live |
 
 ## Verification Commands
 
