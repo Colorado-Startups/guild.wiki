@@ -7,3 +7,4 @@
 - [Issues](https://github.com/Colorado-Startups/guild/issues)
 - [Live Guild](https://guild.coloradostartups.org)
 - [Upstream Guildalf](https://github.com/Colorado-Startups/guildalf)
+- [Reviewed wiki sources](https://github.com/Colorado-Startups/guild/tree/main/docs/wiki)

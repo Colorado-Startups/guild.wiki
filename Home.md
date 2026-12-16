@@ -1,22 +1,27 @@
-# Colorado Startups Guild (`Colorado-Startups/guild`)
+# Colorado Startups Guild
 
-Public customer-style deployment of [`Colorado-Startups/guildalf`](https://github.com/Colorado-Startups/guildalf) live at [`https://guild.coloradostartups.org`](https://guild.coloradostartups.org), with permanent legacy redirect (`301` GET/HEAD, `308` POST) from `https://community.coloradostartups.org`.
+| Surface | Contract |
+| --- | --- |
+| Instance | Public customer-style deployment of [Guildalf](https://github.com/Colorado-Startups/guildalf) at [guild.coloradostartups.org](https://guild.coloradostartups.org). |
+| Legacy origin | community.coloradostartups.org redirects to the canonical origin. GET/HEAD use 301; POST uses method-preserving 308. |
+| Engine source | [product.lock](https://github.com/Colorado-Startups/guild/blob/main/product.lock) is authoritative. [bump.yml](https://github.com/Colorado-Startups/guild/blob/main/.github/workflows/bump.yml) starts from reviewed main and opens a draft PR against the same base. No automatic latest-main upgrade. |
+| Work tracking | [Board #34](https://github.com/orgs/Colorado-Startups/projects/34) holds session-sized improvements. [Issues](https://github.com/Colorado-Startups/guild/issues) hold bounded defects. Do not infer an empty backlog from closed bootstrap Issues. |
+| Deployment prerequisite | [Issue #16](https://github.com/Colorado-Startups/guild/issues/16) tracks the clean-checkout Wrangler dependency gap. Consult its current state before following deployment instructions. |
+| Public data | Aggregate hall/region output only. No member-level records, personal addresses, private financial figures or secret values in this repository or wiki. |
 
-```mermaid
-flowchart LR
-  LEG["community.coloradostartups.org"] -->|"301 / 308 (CWE-601 Guarded)"| CANON["guild.coloradostartups.org"]
-  UP["Colorado-Startups/guildalf@595e9eb"] -->|"product.lock + bump.yml"| CANON
-  CANON --> D1["D1 guildalf-db (0001 to 0003 + FTS5)"]
-  CANON --> OAUTH["GitHub OAuth (App 4106977) + Subdomain Email Routing"]
-  CANON --> MCP["Streamable HTTP /mcp (7 Tools) + RFC 9728"]
-```
+## Observed live behavior
 
-## Live Bindings & Milestones
+| Read-only check, 2026-12-16 | Observation and limit |
+| --- | --- |
+| GET /health | HTTP 200, service guildalf, reported version 0.2.0, D1/R2 available. This is health evidence, not an attestation of the deployed Git SHA. |
+| HEAD legacy origin | HTTP 301 to https://guild.coloradostartups.org/. POST redirect behavior is separately covered by repository tests. |
+| GET /.well-known/oauth-protected-resource | HTTP 200 with the public /mcp resource and read scopes. This does not establish a complete authorization-server flow, founder session or compatibility with every external client. |
 
-| Item | Status | Notes |
-| --- | --- | --- |
-| **Repo Bootstrap & PII Guard (`S11`)** | `Done` (`#2` Closed) | `product.lock`, `scripts/sync-upstream.mjs`, `tools/pii-guard.ts`, `.github/workflows/{ci,bump}.yml` |
-| **Live Cutover & Deploy (`S12`)** | `Done` (`#3` Closed, `PR #4`) | Live at [`https://guild.coloradostartups.org`](https://guild.coloradostartups.org) (`D1` + `R2` bound, `/health` `200 OK`) |
-| **Upstream Bump (`595e9eb`)** | `Done` (`#8` Closed, `PR #13`) | Pinned `guildalf@595e9eb` (`7` annotated MCP tools, `L0-L5` tiers, `8` Trophies, Adventures) |
-| **Auth Mode & Email Routing** | `Live OAuth + Email` (`#7` Closed) | GitHub OAuth App `4106977` (`Sign in with GitHub`, `/auth/github` `302`) + subdomain Email Routing (`reply@guild.coloradostartups.org` -> `guildalf`, `support_subaddress: true`, apex MX untouched) |
-| **Open Issues & Board** | `0` open issues | [Board `#34`](https://github.com/orgs/Colorado-Startups/projects/34) · [Agent Handoff](Agent-Handoff) (`#2`, `#3`, `#7`, `#8` Done) |
+## Navigation and publication
+
+| Artifact | Source |
+| --- | --- |
+| Architecture and privacy requirements | [Architecture](Architecture) |
+| Operator verification and handoff | [Agent-Handoff](Agent-Handoff) |
+| Reviewed wiki source | [docs/wiki](https://github.com/Colorado-Startups/guild/tree/main/docs/wiki) |
+| Publication boundary | Main-only workflow records the actual checkout SHA and refuses unrepresented live pages. Wiki publication does not deploy the Worker or change product.lock. |
